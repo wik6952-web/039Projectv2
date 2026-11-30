@@ -1,0 +1,68 @@
+
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วางแผนเที่ยว | เที่ยวบ้านเรา</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<p class="site-name">เที่ยวบ้านเรา 🌸</p>
+<nav>
+<ul>
+<li><a href="index.html">หน้าแรก</a></li>
+<li><a href="places.html">ที่เที่ยว</a></li>
+<li><a href="food.html">อาหาร</a></li>
+<li><a href="plan.html">วางแผนเที่ยว</a></li>
+<li><a href="travel.html">การเดินทาง</a></li>
+<li><a href="login.html">เข้าสู่ระบบ</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<h1>วางแผนการท่องเที่ยว</h1>
+<p>เตรียมตัวให้พร้อมก่อนออกเดินทาง</p>
+
+<section class="card">
+<h2>แบบฟอร์มวางแผนเที่ยว</h2>
+
+<form>
+<label>ชื่อผู้เดินทาง</label>
+<input type="text" placeholder="กรอกชื่อของคุณ" required>
+
+<label>เลือกสถานที่ท่องเที่ยว</label>
+<select required>
+<option value="">-- เลือกสถานที่ --</option>
+<option>อ่าวมะนาว</option>
+<option>เขาช่องกระจก</option>
+<option>หลักเมือง</option>
+<option>สะพานปลา</option>
+</select>
+
+<label>วันที่ต้องการเดินทาง</label>
+<input type="date" required>
+
+<label>จำนวนผู้เดินทาง</label>
+<input type="number" min="1" placeholder="จำนวนคน" required>
+
+<label>รายละเอียดเพิ่มเติม</label>
+<textarea placeholder="ระบุรายละเอียดการเดินทาง"></textarea>
+
+<button type="submit" class="button">
+บันทึกแผนการเที่ยว
+</button>
+</form>
+</section>
+
+</main>
+
+<footer>
+<p>เที่ยวบ้านเรา | Digital Business Technology</p>
+</footer>
+
+</body>
+</html>

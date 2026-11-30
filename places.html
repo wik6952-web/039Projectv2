@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>สถานที่ท่องเที่ยว | เที่ยวบ้านเรา</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Prompt', sans-serif;
+    background: #fff5f8;
+    color: #555;
+}
+
+/* HEADER */
+header {
+    background: #f7a8c4;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.site-name {
+    font-size: 25px;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #8e3158;
+}
+
+/* TITLE */
+.page-title {
+    text-align: center;
+    padding: 35px 10px 20px;
+}
+
+.page-title h1 {
+    color: #d65b8a;
+    font-weight: 700;
+}
+
+/* SEARCH */
+.search-box {
+    border: 2px solid #f3a4c0;
+    border-radius: 30px;
+    padding: 13px 20px;
+    margin-bottom: 25px;
+}
+
+.search-box:focus {
+    border-color: #d65b8a;
+    box-shadow: 0 0 5px #f3a4c0;
+}
+
+/* DISTRICT */
+.district-title {
+    color: #d65b8a;
+    font-weight: 600;
+    border-left: 5px solid #f7a8c4;
+    padding-left: 12px;
+    margin: 25px 0 18px;
+}
+
+/* CARD */
+.place-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    transition: 0.3s;
+    height: calc(100% - 20px);
+}
+
+.place-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(214,91,138,0.2);
+}
+
+.place-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.place-card .card-body {
+    padding: 18px;
+}
+
+.place-card h5 {
+    color: #d65b8a;
+    font-weight: 600;
+}
+
+.place-card p {
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.btn-map {
+    background: #e978a1;
+    color: white;
+    border-radius: 25px;
+    padding: 8px 20px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-map:hover {
+    background: #c94c7b;
+    color: white;
+}
+
+/* MAP */
+.map-box {
+    position: sticky;
+    top: 20px;
+    background: white;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.map-box h4 {
+    color: #d65b8a;
+    font-weight: 600;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 550px;
+    border: none;
+    border-radius: 12px;
+}
+
+/* NO RESULT */
+#noResult {
+    display: none;
+    color: #d65b8a;
+    text-align: center;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #f7a8c4;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 35px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .map-box {
+        position: static;
+    }
+
+    .map-box iframe {
+        height: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <p class="site-name">เที่ยวบ้านเรา 🌸</p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="places.html">ที่เที่ยว</a></li>
+            <li><a href="food.html">อาหาร</a></li>
+            <li><a href="plan.html">วางแผนเที่ยว</a></li>
+            <li><a href="travel.html">การเดินทาง</a></li>
+            <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+    <div class="page-title">
+        <h1>🌸 สถานที่ท่องเที่ยว</h1>
+        <p>ค้นพบสถานที่สวยงามและแหล่งท่องเที่ยวในจังหวัดประจวบคีรีขันธ์</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- LEFT: PLACES -->
+        <div class="col-lg-7">
+
+            <!-- SEARCH -->
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control search-box"
+                placeholder="🔍 ค้นหาสถานที่หรือชื่ออำเภอ..."
+                oninput="searchPlace()"
+            >
+
+            <div class="row" id="placeList">
+
+                <!-- อำเภอเมือง -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอเมืองประจวบคีรีขันธ์</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+                        <div class="card-body">
+                            <h5>อ่าวมะนาว</h5>
+                            <p>ชายหาดสวย น้ำทะเลใส บรรยากาศร่มรื่น เหมาะสำหรับพักผ่อนและเล่นน้ำ</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=อ่าวมะนาว+ประจวบคีรีขันธ์" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
+                        <div class="card-body">
+                            <h5>เขาช่องกระจก</h5>
+                            <p>จุดชมวิวเมืองและทะเลจากมุมสูง มีทัศนียภาพที่สวยงาม</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=เขาช่องกระจก+ประจวบคีรีขันธ์" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อำเภอกุยบุรี -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอกุยบุรี</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/123.jpg" alt="อุทยานแห่งชาติกุยบุรี">
+                        <div class="card-body">
+                            <h5>อุทยานแห่งชาติกุยบุรี</h5>
+                            <p>แหล่งท่องเที่ยวธรรมชาติที่มีชื่อเสียงด้านการชมช้างป่าและสัตว์ป่า</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติกุยบุรี" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/444.jpg" alt="จุดชมวิวเขาแดง">
+                        <div class="card-body">
+                            <h5>จุดชมวิวเขาแดง</h5>
+                            <p>จุดชมวิวธรรมชาติและทิวทัศน์บริเวณอุทยานแห่งชาติเขาสามร้อยยอด</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=จุดชมวิวเขาแดง+ประจวบคีรีขันธ์" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อำเภอทับสะแก -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอทับสะแก</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/564.jpg" alt="อุทยานแห่งชาติหาดวนกร">
+                        <div class="card-body">
+                            <h5>อุทยานแห่งชาติหาดวนกร</h5>
+                            <p>ชายหาดเงียบสงบ มีแนวสนร่มรื่น เหมาะสำหรับพักผ่อนและกางเต็นท์</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติหาดวนกร" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/222.jpg" alt="ชายหาดทับสะแก">
+                        <div class="card-body">
+                            <h5>ชายหาดทับสะแก</h5>
+                            <p>ชายหาดธรรมชาติ บรรยากาศเงียบสงบ เหมาะสำหรับชมทะเล</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=ชายหาดทับสะแก" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อำเภอบางสะพาน -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอบางสะพาน</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/000.jpg" alt="อ่าวบ่อทองหลาง">
+                        <div class="card-body">
+                            <h5>อ่าวบ่อทองหลาง</h5>
+                            <p>อ่าวขนาดเล็ก น้ำทะเลสวย มีชายหาดเหมาะสำหรับพักผ่อน</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=อ่าวบ่อทองหลาง" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/141.jpg" alt="วัดทางสาย">
+                        <div class="card-body">
+                            <h5>วัดทางสาย</h5>
+                            <p>วัดบนเขาธงชัย มีพระมหาธาตุเจดีย์ภักดีประกาศที่สวยงาม</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=วัดทางสาย+ประจวบคีรีขันธ์" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อำเภอบางสะพานน้อย -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอบางสะพานน้อย</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/025.jpg" alt="เกาะทะลุ">
+                        <div class="card-body">
+                            <h5>เกาะทะลุ</h5>
+                            <p>เกาะท่องเที่ยวที่มีน้ำทะเลใส จุดดำน้ำชมปะการังและปลาทะเล</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=เกาะทะลุ+บางสะพานน้อย" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/892.jpg" alt="หาดแม่รำพึง">
+                        <div class="card-body">
+                            <h5>หาดแม่รำพึง</h5>
+                            <p>ชายหาดธรรมชาติ บรรยากาศร่มรื่น เหมาะสำหรับพักผ่อนริมทะเล</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=หาดแม่รำพึง+บางสะพานน้อย" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อำเภอปราณบุรี -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอปราณบุรี</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/874.jpg" alt="วนอุทยานปราณบุรี">
+                        <div class="card-body">
+                            <h5>วนอุทยานปราณบุรี</h5>
+                            <p>แหล่งศึกษาธรรมชาติ มีเส้นทางเดินศึกษาป่าชายเลนและสะพานไม้</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=วนอุทยานปราณบุรี" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/9696.jpg" alt="เขากะโหลก">
+                        <div class="card-body">
+                            <h5>เขากะโหลก</h5>
+                            <p>จุดท่องเที่ยวริมทะเล มีภูเขาหินรูปร่างโดดเด่นและวิวสวยงาม</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=เขากะโหลก+ปราณบุรี" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อำเภอหัวหิน -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอหัวหิน</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/777.jpg" alt="ชายหาดหัวหิน">
+                        <div class="card-body">
+                            <h5>ชายหาดหัวหิน</h5>
+                            <p>ชายหาดยอดนิยม เหมาะสำหรับเดินเล่นและพักผ่อนริมทะเล</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=ชายหาดหัวหิน" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/365.jpg" alt="อุทยานราชภักดิ์">
+                        <div class="card-body">
+                            <h5>อุทยานราชภักดิ์</h5>
+                            <p>สถานที่สำคัญที่ประดิษฐานพระบรมราชานุสาวรีย์กษัตริย์ไทย 7 พระองค์</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=อุทยานราชภักดิ์" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อำเภอสามร้อยยอด -->
+                <div class="col-12 district-heading">
+                    <h4 class="district-title">📍 อำเภอสามร้อยยอด</h4>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/445.jpg" alt="อุทยานแห่งชาติเขาสามร้อยยอด">
+                        <div class="card-body">
+                            <h5>อุทยานแห่งชาติเขาสามร้อยยอด</h5>
+                            <p>อุทยานแห่งชาติที่มีภูเขาหินปูน พื้นที่ชุ่มน้ำ และธรรมชาติอุดมสมบูรณ์</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติเขาสามร้อยยอด" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 place-item">
+                    <div class="card place-card">
+                        <img src="images/1546.jpg" alt="ถ้ำพระยานคร">
+                        <div class="card-body">
+                            <h5>ถ้ำพระยานคร</h5>
+                            <p>ถ้ำธรรมชาติที่มีพระที่นั่งคูหาคฤหาสน์ เป็นแหล่งท่องเที่ยวที่มีชื่อเสียง</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=ถ้ำพระยานคร" target="_blank" class="btn-map">ดูแผนที่</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NO RESULT -->
+            <div id="noResult">
+                <h5>ไม่พบสถานที่ท่องเที่ยวที่ค้นหา 😢</h5>
+                <p>ลองค้นหาด้วยชื่อสถานที่หรือชื่ออำเภออื่น</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: GOOGLE MAPS -->
+        <div class="col-lg-5">
+
+            <div class="map-box">
+                <h4 class="text-center mb-3">📍 แผนที่ท่องเที่ยว</h4>
+
+                <iframe
+                    id="googleMap"
+                    src="https://www.google.com/maps?q=สถานที่ท่องเที่ยว+ประจวบคีรีขันธ์&output=embed"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+                <p class="text-center mt-3 mb-1">
+                    <small>แผนที่จังหวัดประจวบคีรีขันธ์</small>
+                </p>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+ประจวบคีรีขันธ์"
+                    target="_blank"
+                    class="btn btn-outline-danger w-100 mt-2">
+                    เปิด Google Maps
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p class="mb-0">เที่ยวบ้านเรา | Digital Business Technology 🌸</p>
+</footer>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- SEARCH FUNCTION -->
+<script>
+function searchPlace() {
+
+    let input = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let places = document.querySelectorAll(".place-item");
+    let headings = document.querySelectorAll(".district-heading");
+
+    let found = 0;
+
+    // ค้นหาสถานที่
+    places.forEach(function(place) {
+
+        let name = place.innerText.toLowerCase();
+
+        if (name.includes(input)) {
+            place.style.display = "";
+            found++;
+        } else {
+            place.style.display = "none";
+        }
+
+    });
+
+    // แสดงหัวข้ออำเภอเฉพาะที่มีสถานที่ตรงกับคำค้นหา
+    headings.forEach(function(heading) {
+
+        let next = heading.nextElementSibling;
+        let hasVisiblePlace = false;
+
+        while (next && !next.classList.contains("district-heading")) {
+
+            if (next.classList.contains("place-item") &&
+                next.style.display !== "none") {
+                hasVisiblePlace = true;
+            }
+
+            next = next.nextElementSibling;
+        }
+
+        heading.style.display = hasVisiblePlace ? "" : "none";
+
+    });
+
+    // แสดงข้อความเมื่อไม่พบ
+    document.getElementById("noResult").style.display =
+        found === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

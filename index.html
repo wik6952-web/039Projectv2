@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>หน้าแรก | เที่ยวบ้านเรา</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <p class="site-name">เที่ยวบ้านเรา 🌸</p>
+
+        <nav aria-label="เมนูหลัก">
+            <ul>
+                <li><a href="index.html" class="active">หน้าแรก</a></li>
+                <li><a href="places.html">ที่เที่ยว</a></li>
+                <li><a href="food.html">อาหาร</a></li>
+                <li><a href="plan.html">วางแผนเที่ยว</a></li>
+                <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+                <li><a href="login.html">เข้าสู่ระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+        <p>ชวนเดินตลาด ชิมอาหารพื้นถิ่น และพักชมวิวในชุมชน</p>
+
+        <section class="slider-section">
+            <div class="slider">
+                <div class="slides">
+                    <img src="images/aomanow.jpg" alt="ภาพท่องเที่ยว 1">
+                    <img src="images/Kaow.jpg" alt="ภาพท่องเที่ยว 2">
+                    <img src="images/KLM.jpg" alt="ภาพท่องเที่ยว 3">
+                    <img src="images/lukmuang.jpg" alt="ภาพท่องเที่ยว 4">
+                    <img src="images/sapanpla.jpg" alt="ภาพท่องเที่ยว 5">
+                </div>
+
+                <button type="button" class="prev" onclick="changeSlide(-1)" aria-label="ภาพก่อนหน้า">❮</button>
+                <button type="button" class="next" onclick="changeSlide(1)" aria-label="ภาพถัดไป">❯</button>
+            </div>
+
+            <div class="dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>เริ่มจากจุดที่คุณสนใจ</h2>
+            <p>เลือกสถานที่ที่อยากไป แล้วจัดเส้นทางให้เหมาะกับเวลาของคุณ</p>
+            <a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>ใส่เป็นชื่อของนักเรียนพร้อมรหัสประจำตัว | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+    </footer>
+
+    <script>
+        let currentIndex = 0;
+        const slideBox = document.querySelector('.slides');
+        const allImgs = document.querySelectorAll('.slides img');
+        const dots = document.querySelectorAll('.dots span');
+
+        function updateSlider() {
+            slideBox.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        function changeSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex >= allImgs.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = allImgs.length - 1;
+            }
+            updateSlider();
+        }
+
+        function currentSlide(index) {
+            currentIndex = index;
+            updateSlider();
+        }
+
+        // เลื่อนอัตโนมัติทุก 3 วินาที
+        setInterval(() => changeSlide(1), 3000);
+    </script>
+</body>
+</html>
